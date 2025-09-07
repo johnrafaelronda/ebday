@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Celebration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <body><div class="center-column">
+  <h1 class="birthday-title">Happy Birthday!</h1>
+  <div class="carousel-container">
+    <div id="carousel-media">
+      <img id="carousel-img" src="earl1.jpg" alt="Birthday Celebration" style="display:block;">
+      <video id="carousel-video" src="" controls style="display:none; width:350px; height:350px; border-radius:15px;"></video>
+    </div>
+    <audio id="bg-music" src="Download (1) (online-audio-converter.com).mp3" autoplay loop></audio>
+  </div>
+  </div>
+</div>
+  
+</body>
+    <script>
+        const items = [
+    { type: 'img', src: 'earl1.jpg' },
+    { type: 'img', src: 'earl2.jpg' },
+    { type: 'img', src: 'earl3.jpg' },
+    { type: 'img', src: 'earl4.jpg' },
+    { type: 'video',src: 'earl5.mp4'},
+    { type: 'img', src: 'earl6.jpg' },
+    { type: 'img', src: 'earl7.jpg' },
+    { type: 'img', src: 'earl8.jpg' },
+    { type: 'img', src: 'earl9.jpg' },
+    { type: 'img', src: 'earl10.jpg' },
+    { type: 'img', src: 'earl11.jpg' },
+    { type: 'img', src: 'earl12.jpg' },
+    { type: 'video',src: 'earl13.mp4'},
+    { type: 'img', src: 'earl14.jpg' },
+    ];
+
+let current = 0;
+const img = document.getElementById('carousel-img');
+const video = document.getElementById('carousel-video');
+
+function showItem(index) {
+  if (items[index].type === 'img') {
+    img.src = items[index].src;
+    img.style.display = 'block';
+    video.style.display = 'none';
+    video.pause();
+  } else if (items[index].type === 'video') {
+    video.src = items[index].src;
+    video.style.display = 'block';
+    img.style.display = 'none';
+    video.load();
+    video.play();
+  }
+}
+
+function getDuration(index) {
+  return items[index].type === 'video' ? 10000 : 2000;
+}
+
+function startSlideshow() {
+  showItem(current);
+  setTimeout(() => {
+    current = (current + 1) % items.length;
+    startSlideshow();
+  }, getDuration(current));
+}
+
+startSlideshow();
+    </script>
+</body>
+</html>
